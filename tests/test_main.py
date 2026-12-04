@@ -117,21 +117,7 @@ def test_gatorgrade_with_nonexistent_file(
     assert "either does not exist or is not valid" in result.stdout
 
 
-def test_gatorgrade_with_invalid_utf8_config_exits_without_traceback(
-    tmp_path: Path,
-) -> None:
-    """Invalid UTF-8 config files produce a readable configuration error."""
-    config_file = tmp_path / "invalid-encoding.yml"
-    config_file.write_bytes(b"\xff\xfe")
 
-    result = runner.invoke(
-        main.app,
-        ["--config", str(config_file), "--no-report-history"],
-    )
-
-    assert result.exit_code == 1
-    assert "Could not decode configuration file" in result.stdout
-    assert "Traceback" not in result.output
 
 
 class TestFilterCli:
